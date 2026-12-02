@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Downloaded data/checkpoints and generated experiment outputs.
+data/
+checkpoints/
+results/

@@ -1,0 +1,5 @@
+chess==1.11.2
+einops==0.8.1
+numpy==1.26.4
+pyarrow==21.0.0
+torch==2.9.0

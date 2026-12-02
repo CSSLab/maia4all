@@ -1,0 +1,65 @@
+{
+  "data": {
+    "unseen": "data/unseen",
+    "unseen_train_cache": "data/unseen_train_cache"
+  },
+  "checkpoints": {
+    "maia2": "checkpoints/maia2.pt",
+    "enrichment": "checkpoints/enrichment.pt",
+    "prototype_initializations": {
+      "800": "checkpoints/prototype_init_m800.pt",
+      "2000": "checkpoints/prototype_init_m2000.pt",
+      "8000": "checkpoints/prototype_init_m8000.pt",
+      "20000": "checkpoints/prototype_init_m20000.pt",
+      "100000": "checkpoints/prototype_init_m100000.pt"
+    }
+  },
+  "training": {
+    "methods": [
+      "Maia2-Strength",
+      "Maia4All-Strength",
+      "Maia4All-Prototype"
+    ],
+    "prefixes": [800, 2000, 8000, 20000, 100000],
+    "updates": 100,
+    "learning_rate": 0.01,
+    "weight_decay": 0.0,
+    "anchor_weight": 0.0,
+    "max_batch_positions": 8192,
+    "batch_per_player": {
+      "800": 800,
+      "2000": 2000,
+      "8000": 4000,
+      "20000": 4000,
+      "100000": 4096
+    },
+    "seed": 42,
+    "overrides": {
+      "Maia2-Strength": {
+        "800": {"updates": 60}
+      },
+      "Maia4All-Strength": {
+        "800": {"updates": 10},
+        "2000": {"updates": 40}
+      },
+      "Maia4All-Prototype": {
+        "800": {"updates": 40, "learning_rate": 0.003, "anchor_weight": 0.01},
+        "2000": {"updates": 200, "learning_rate": 0.003, "anchor_weight": 0.01},
+        "8000": {"updates": 200},
+        "20000": {"updates": 200},
+        "100000": {"updates": 400}
+      }
+    }
+  },
+  "evaluation": {
+    "batch_size": 256,
+    "prototype_population_mix": {
+      "800": 0.5,
+      "2000": 0.25,
+      "8000": 0.25,
+      "20000": 0.25,
+      "100000": 0.25
+    }
+  },
+  "output_dir": "results"
+}

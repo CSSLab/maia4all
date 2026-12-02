@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maia4all"
+version = "1.0.0"
+description = "Code and data for Maia4All (Learning to Imitate with Less: Efficient Individual Behavior Modeling in Chess)."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "chess>=1.10,<2",
+    "einops>=0.8,<1",
+    "numpy>=1.24,<3",
+    "pyarrow>=14,<24",
+    "torch>=2.1",
+]
+
+[project.urls]
+Repository = "https://github.com/CSSLab/maia4all"
+Paper = "https://openreview.net/forum?id=iw4kjcw319"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.14,<0.15"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
